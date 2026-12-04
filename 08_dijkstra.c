@@ -1,0 +1,4 @@
+#include <stdio.h>
+#define MAX 100
+#define INF 1000000000
+int main(void){int n,g[MAX][MAX],d[MAX],used[MAX]={0},src;printf("Number of vertices (1-%d): ",MAX);if(scanf("%d",&n)!=1||n<1||n>MAX)return 1;puts("Enter adjacency matrix (0 means no edge; weights must be nonnegative):");for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(scanf("%d",&g[i][j])!=1||g[i][j]<0)return 1;printf("Source vertex (1-%d): ",n);if(scanf("%d",&src)!=1||src<1||src>n)return 1;for(int i=0;i<n;i++)d[i]=INF;d[src-1]=0;for(int step=0;step<n;step++){int u=-1;for(int i=0;i<n;i++)if(!used[i]&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]==INF)break;used[u]=1;for(int v=0;v<n;v++)if(g[u][v]>0&&d[u]+g[u][v]<d[v])d[v]=d[u]+g[u][v];}for(int i=0;i<n;i++)if(d[i]==INF)printf("%d -> %d: unreachable\n",src,i+1);else printf("%d -> %d: %d\n",src,i+1,d[i]);return 0;}

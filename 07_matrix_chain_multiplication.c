@@ -1,0 +1,3 @@
+#include <stdio.h>
+#define MAX 50
+int main(void){int n,p[MAX+1],m[MAX+1][MAX+1]={0},split[MAX+1][MAX+1]={0};printf("Number of matrices (1-%d): ",MAX);if(scanf("%d",&n)!=1||n<1||n>MAX)return 1;printf("Enter %d dimensions (p0 through p%d): ",n+1,n);for(int i=0;i<=n;i++)if(scanf("%d",&p[i])!=1||p[i]<=0)return 1;for(int len=2;len<=n;len++)for(int i=1;i<=n-len+1;i++){int j=i+len-1;m[i][j]=2147483647;for(int k=i;k<j;k++){long long q=(long long)m[i][k]+m[k+1][j]+(long long)p[i-1]*p[k]*p[j];if(q<m[i][j]){m[i][j]=(int)q;split[i][j]=k;}}}printf("Minimum scalar multiplications: %d\n",m[1][n]);return 0;}

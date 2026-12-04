@@ -1,0 +1,3 @@
+#include <stdio.h>
+void multiply(int A[2][2],int B[2][2],int C[2][2]){int a=A[0][0],b=A[0][1],c=A[1][0],d=A[1][1],e=B[0][0],f=B[0][1],g=B[1][0],h=B[1][1];int p1=a*(f-h),p2=(a+b)*h,p3=(c+d)*e,p4=d*(g-e),p5=(a+d)*(e+h),p6=(b-d)*(g+h),p7=(a-c)*(e+f);C[0][0]=p5+p4-p2+p6;C[0][1]=p1+p2;C[1][0]=p3+p4;C[1][1]=p1+p5-p3-p7;}
+int main(void){int A[2][2],B[2][2],C[2][2];puts("Enter matrix A (4 integers):");for(int i=0;i<2;i++)for(int j=0;j<2;j++)if(scanf("%d",&A[i][j])!=1)return 1;puts("Enter matrix B (4 integers):");for(int i=0;i<2;i++)for(int j=0;j<2;j++)if(scanf("%d",&B[i][j])!=1)return 1;multiply(A,B,C);puts("Product:");for(int i=0;i<2;i++)printf("%d %d\n",C[i][0],C[i][1]);return 0;}
